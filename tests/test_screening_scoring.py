@@ -134,6 +134,27 @@ def test_consistency_skills_none_without_resume_data():
     assert consistency_score(answer, "skills", resume_skills=None) is None
 
 
+def test_consistency_skills_none_when_nothing_was_said():
+    # silence claims nothing, so there is nothing to be consistent with
+    answer = _answer("", "list", "skills", canonical_skills=CANONICAL_SKILLS)
+    assert consistency_score(answer, "skills", resume_skills={"Excel"}) is None
+
+
+def test_consistency_skills_still_full_for_a_genuine_zero_match_answer():
+    # a real answer that claims none of the listed skills contradicts nothing
+    answer = _answer(
+        "I haven't used any of those, mostly backend work in Python", "list", "skills",
+        canonical_skills=CANONICAL_SKILLS,
+    )
+    assert consistency_score(answer, "skills", resume_skills={"Excel"}) == 1.0
+
+
+def test_silent_skills_answer_scores_zero_not_half():
+    answer = _answer("", "list", "skills", canonical_skills=CANONICAL_SKILLS)
+    result = score_answer(answer, "skills", resume_skills={"Excel"})
+    assert result["final_score"] == 0.0
+
+
 def test_consistency_is_none_for_categories_without_ground_truth():
     answer = _answer("around 15 lakhs per annum", "currency", "salary")
     assert consistency_score(answer, "salary", resume_skills={"Excel"}, resume_experience_months=88) is None

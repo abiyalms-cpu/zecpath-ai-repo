@@ -155,7 +155,10 @@ def consistency_score(answer, category, resume_skills=None, resume_experience_mo
         return 0.2
 
     if category == "skills" and answer["expected_answer_type"] == "list":
-        if resume_skills is None:
+        # Nothing was claimed if nothing was said: silence, a cut-off or a
+        # vague/off-topic answer gives no claim to check, so it isn't
+        # "consistent" with the resume -- there's simply nothing to compare.
+        if resume_skills is None or answer["intent"] != "answered":
             return None
         claimed = answer["value"] or []
         if not claimed:

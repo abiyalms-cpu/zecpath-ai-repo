@@ -181,7 +181,13 @@ def uncertainty_score(answer):
 # build-time testing).
 
 _YEAR_UNIT_PATTERN = re.compile(r"\byears?\b|\byrs?\b", re.IGNORECASE)
-_DIGIT_BEFORE_YEAR_PATTERN = re.compile(r"\b(\d{1,2})\s*(?:years?|yrs?)\b", re.IGNORECASE)
+_DIGIT_BEFORE_YEAR_PATTERN = re.compile(r"\b(\d{1,2})\s*(?:years?|yrs?)\b(?!\s+ago)", re.IGNORECASE)
+
+# Years of experience get stated in the self-introduction and the
+# experience questions. Years mentioned elsewhere ("completed the
+# certification two years ago", "five years of Excel" under skills) are
+# about something else and must not be compared against experience.
+_EXPERIENCE_CATEGORIES = ("introduction", "experience")
 
 # Tolerance before two year-mentions count as a real contradiction rather
 # than honest rounding ("about five" vs "five and a half"). Year mentions
@@ -205,6 +211,8 @@ def extract_year_mentions(text):
     words = _WORD_PATTERN.findall(text.lower())
     for i, word in enumerate(words):
         if word in ("year", "years", "yr", "yrs"):
+            if i + 1 < len(words) and words[i + 1] == "ago":
+                continue  # "two years ago" is when something happened, not a duration of experience
             for span in (1, 2):
                 start = i - span
                 if start < 0:
@@ -220,14 +228,18 @@ def extract_year_mentions(text):
 def detect_contradictions(semantic_answers):
     """Collects every year-mention across every answer in the session
     (structured `number`-type answers use their already-parsed value
-    directly; everything else is text-scanned), then flags any pair whose
-    values disagree by more than the tolerance -- the exact pattern
-    screening_scoring.py's honest-gaps note named as uncaught."""
+    directly; free-text answers are text-scanned, but only in the
+    categories where experience actually gets stated -- see
+    _EXPERIENCE_CATEGORIES), then flags any pair whose values disagree by
+    more than the tolerance -- the exact pattern screening_scoring.py's
+    honest-gaps note named as uncaught."""
     mentions = []  # list of (question_id, value)
 
     for answer in semantic_answers:
         if answer["expected_answer_type"] == "number" and answer["value"] is not None:
             mentions.append((answer["question_id"], float(answer["value"])))
+            continue
+        if answer["category"] not in _EXPERIENCE_CATEGORIES:
             continue
         text = answer.get("normalized_text") or answer.get("raw_text") or ""
         for value in extract_year_mentions(text):
@@ -312,6 +324,11 @@ def build_behavioral_report(semantic_answers):
 #   these exact words scores "neutral" by default -- that's an honest
 #   default (no opinion found), not a claim that the answer was emotionally
 #   flat.
+# - A year count tied to one job or skill rather than the total ("three
+#   years at my last company" next to "seven years overall") is still read
+#   as a disagreement. Telling those apart needs real language
+#   understanding, not a word-pattern rule, so it's flagged for a human to
+#   look at, not silently resolved.
 # - Contradiction detection only covers "years of experience" mentions,
 #   because that's the specific, concrete gap Day 26 found and named. A
 #   candidate contradicting themselves on salary, location, or skills

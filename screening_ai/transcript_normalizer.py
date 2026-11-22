@@ -182,6 +182,21 @@ def _word_number_before(unit_word, text):
     return _WORD_NUMBER_BEFORE_UNIT.get(token)
 
 
+def _spoken_days_before_unit(text):
+    """Spoken day counts ("thirty days", "forty five days", "sixty days").
+    Notice periods are very often said this way, and _DAY_PATTERN only
+    reads digits. Reuses spoken_number_to_digit (0-99)."""
+    words = re.findall(r"[a-z]+", text.replace("-", " "))
+    for i, word in enumerate(words):
+        if word in ("day", "days"):
+            for span in (2, 1):
+                if i - span >= 0:
+                    value = spoken_number_to_digit(" ".join(words[i - span:i]))
+                    if value is not None:
+                        return value
+    return None
+
+
 def normalize_duration_answer(raw_text):
     """duration: normalize to a number of days wherever the phrasing gives
     one ("one month" -> 30, "two weeks" -> 14, "immediately" -> 0). An
@@ -194,6 +209,10 @@ def normalize_duration_answer(raw_text):
     day_match = _DAY_PATTERN.search(cleaned)
     if day_match:
         return {"days": int(day_match.group(1)), "unparsed": False}
+
+    spoken_days = _spoken_days_before_unit(cleaned)
+    if spoken_days is not None:
+        return {"days": spoken_days, "unparsed": False}
 
     week_match = _WEEK_PATTERN.search(cleaned)
     weeks = int(week_match.group(1)) if week_match else _word_number_before("week", cleaned)

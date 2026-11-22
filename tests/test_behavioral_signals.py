@@ -137,6 +137,12 @@ def test_extract_year_mentions_multiple_in_one_text():
     assert mentions == [6, 3]
 
 
+def test_extract_year_mentions_ignores_years_ago():
+    # "two years ago" is when something happened, not a length of experience
+    assert extract_year_mentions("I completed the certification two years ago") == []
+    assert extract_year_mentions("I finished it 3 years ago and worked 5 years after") == [5]
+
+
 def test_extract_year_mentions_empty_for_no_year_talk():
     assert extract_year_mentions("I did my MBA in Finance from Delhi University") == []
 
@@ -172,6 +178,25 @@ def test_detect_contradictions_empty_when_consistent():
         _answer("I did my MBA in Finance from Delhi University", "free_text", "education", question_id="edu_01"),
     ]
     assert detect_contradictions(answers) == []
+
+
+def test_detect_contradictions_ignores_years_mentioned_outside_experience_answers():
+    # a certification "two years ago" and "five years of Excel" under skills
+    # are not claims about total experience, so they can't contradict "seven years"
+    answers = [
+        _answer("seven years", "number", "experience", question_id="exp_01"),
+        _answer("I completed my FRM certification two years ago", "free_text", "education", question_id="edu_02"),
+        _answer("I have used Excel for five years", "free_text", "skills", question_id="skills_02"),
+    ]
+    assert detect_contradictions(answers) == []
+
+
+def test_detect_contradictions_still_reads_the_self_introduction():
+    answers = [
+        _answer("I have about seven years of experience", "free_text", "introduction", question_id="intro_01"),
+        _answer("I worked for four years at a consulting firm", "free_text", "experience", question_id="exp_02"),
+    ]
+    assert len(detect_contradictions(answers)) == 1
 
 
 def test_detect_contradictions_ignores_same_question_duplicate():

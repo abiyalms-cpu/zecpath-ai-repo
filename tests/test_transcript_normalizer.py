@@ -140,6 +140,23 @@ def test_duration_recognized_phrases(phrase, expected_days):
     assert result == {"days": expected_days, "unparsed": False}
 
 
+@pytest.mark.parametrize("phrase,expected_days", [
+    ("thirty days", 30),
+    ("sixty days", 60),
+    ("forty five days", 45),
+    ("my notice period is ninety days", 90),
+    ("twenty-one days", 21),
+])
+def test_duration_spoken_day_counts(phrase, expected_days):
+    result = normalize_duration_answer(phrase)
+    assert result == {"days": expected_days, "unparsed": False}
+
+
+def test_duration_spoken_days_do_not_swallow_weeks_or_months():
+    assert normalize_duration_answer("two weeks") == {"days": 14, "unparsed": False}
+    assert normalize_duration_answer("one month") == {"days": 30, "unparsed": False}
+
+
 def test_duration_unparseable_kept_as_text():
     result = normalize_duration_answer("whenever works for the team")
     assert result["unparsed"] is True
