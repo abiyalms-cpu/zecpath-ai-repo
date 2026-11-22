@@ -1,0 +1,157 @@
+{
+  "report_version": "1.0",
+  "candidate_id": "karthik_subramaniam.docx",
+  "job_id": "financial_analyst",
+  "job_title": "Financial Analyst",
+  "scores": {
+    "screening_score": 0.9998,
+    "ats_score": 0.4086,
+    "communication_strength": "strong"
+  },
+  "answer_summary": {
+    "total_questions": 10,
+    "answered": 10,
+    "by_status": {
+      "answered": 10
+    }
+  },
+  "highlights": {
+    "salary_expectation": {
+      "status": "stated",
+      "value": "INR 1,500,000"
+    },
+    "availability": {
+      "status": "stated",
+      "value": "30 days"
+    },
+    "location_confirmed": {
+      "status": "stated",
+      "value": "Yes"
+    },
+    "experience": {
+      "stated_years": 7,
+      "resume_years": 7.3,
+      "matches_resume": true
+    },
+    "skills": {
+      "claimed_on_call": [
+        "Excel",
+        "Power BI"
+      ],
+      "resume_check_available": true,
+      "confirmed_by_resume": [
+        "Excel",
+        "Power BI"
+      ],
+      "not_on_resume": [],
+      "required_not_claimed": [
+        "SAP FICO"
+      ]
+    }
+  },
+  "key_answers": [
+    {
+      "question_id": "financial_analyst_introduction_01",
+      "category": "introduction",
+      "question": "Could you briefly introduce yourself and walk me through your professional background?",
+      "mandatory": true,
+      "answer": "I'm a financial analyst with about seven years of experience, mostly in forecasting and budgeting",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_education_01",
+      "category": "education",
+      "question": "What is your highest educational qualification, and which field was it in?",
+      "mandatory": true,
+      "answer": "I did my MBA in Finance from Delhi University",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_education_02",
+      "category": "education",
+      "question": "Do you hold any certifications relevant to this role?",
+      "mandatory": false,
+      "answer": "Yes, I completed my FRM Level 1 certification two years ago",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_experience_01",
+      "category": "experience",
+      "question": "You're applying for the Financial Analyst position — could you walk me through your total years of relevant experience?",
+      "mandatory": true,
+      "answer": "7 years",
+      "status": "answered",
+      "score": 1.0
+    },
+    {
+      "question_id": "financial_analyst_experience_02",
+      "category": "experience",
+      "question": "Have you worked in a Financial Analyst role, or something close to it, before? For how long?",
+      "mandatory": false,
+      "answer": "Yes, I worked as a financial analyst for seven years at a consulting firm",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_skills_01",
+      "category": "skills",
+      "question": "This role expects hands-on experience with Excel, Power BI, SAP FICO. Which of these have you personally worked with?",
+      "mandatory": true,
+      "answer": "Excel, Power BI",
+      "status": "answered",
+      "score": 1.0
+    },
+    {
+      "question_id": "financial_analyst_skills_02",
+      "category": "skills",
+      "question": "Is there anything on that list you haven't used yet but would be confident picking up quickly?",
+      "mandatory": false,
+      "answer": "I haven't used SAP FICO yet but I'd pick it up quickly, I've worked with other ERP tools",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_location_01",
+      "category": "location",
+      "question": "This role is based in Mumbai, Maharashtra. Are you currently located there, or would relocation be needed?",
+      "mandatory": true,
+      "answer": "Yes",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_salary_01",
+      "category": "salary",
+      "question": "What are your salary expectations for this role?",
+      "mandatory": true,
+      "answer": "INR 1,500,000",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "financial_analyst_notice_period_01",
+      "category": "notice_period",
+      "question": "What's your current notice period, or how soon would you be available to join?",
+      "mandatory": true,
+      "answer": "30 days",
+      "status": "answered",
+      "score": 0.9999
+    }
+  ],
+  "strengths": [
+    "Strong overall screening score (100/100).",
+    "All 7 mandatory questions were answered clearly.",
+    "Stated experience (7 years) matches the resume (7.3 years).",
+    "Every skill claimed on the call is on the resume (Excel, Power BI).",
+    "Gave both an expected salary and a notice period.",
+    "Answered with little hesitation or hedging."
+  ],
+  "risks": [
+    "Required by the job but not confirmed on the call: SAP FICO."
+  ],
+  "missing_data": [],
+  "contradictions": []
+}

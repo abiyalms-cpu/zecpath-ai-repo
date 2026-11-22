@@ -1,0 +1,178 @@
+{
+  "report_version": "1.0",
+  "candidate_id": "priya_nair.docx",
+  "job_id": "sales_executive",
+  "job_title": "Sales Executive",
+  "scores": {
+    "screening_score": 0.9034,
+    "ats_score": 0.369,
+    "communication_strength": "needs_follow_up"
+  },
+  "answer_summary": {
+    "total_questions": 10,
+    "answered": 8,
+    "by_status": {
+      "answered": 8,
+      "vague": 2
+    }
+  },
+  "highlights": {
+    "salary_expectation": {
+      "status": "not_captured",
+      "value": null,
+      "reason": "answer was too vague to use"
+    },
+    "availability": {
+      "status": "stated",
+      "value": "30 days"
+    },
+    "location_confirmed": {
+      "status": "stated",
+      "value": "No"
+    },
+    "experience": {
+      "stated_years": 8,
+      "resume_years": 6.8,
+      "matches_resume": false
+    },
+    "skills": {
+      "claimed_on_call": [
+        "Negotiation",
+        "Salesforce"
+      ],
+      "resume_check_available": true,
+      "confirmed_by_resume": [
+        "Negotiation"
+      ],
+      "not_on_resume": [
+        "Salesforce"
+      ],
+      "required_not_claimed": [
+        "Zoho",
+        "CRM"
+      ]
+    }
+  },
+  "key_answers": [
+    {
+      "question_id": "sales_executive_introduction_01",
+      "category": "introduction",
+      "question": "Could you briefly introduce yourself and walk me through your professional background?",
+      "mandatory": true,
+      "answer": "I've been in sales for, around six years, mostly B2B, handling client accounts",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "sales_executive_education_01",
+      "category": "education",
+      "question": "What is your highest educational qualification, and which field was it in?",
+      "mandatory": true,
+      "answer": "I have a BBA in, marketing",
+      "status": "answered",
+      "score": 0.8999
+    },
+    {
+      "question_id": "sales_executive_education_02",
+      "category": "education",
+      "question": "Do you hold any certifications relevant to this role?",
+      "mandatory": false,
+      "answer": "no not really",
+      "status": "vague",
+      "score": 0.6
+    },
+    {
+      "question_id": "sales_executive_experience_01",
+      "category": "experience",
+      "question": "You're applying for the Sales Executive position — could you walk me through your total years of relevant experience?",
+      "mandatory": true,
+      "answer": "8 years",
+      "status": "answered",
+      "score": 0.9
+    },
+    {
+      "question_id": "sales_executive_experience_02",
+      "category": "experience",
+      "question": "Have you worked in a Sales Executive role, or something close to it, before? For how long?",
+      "mandatory": false,
+      "answer": "yes, I worked as a sales executive for, about six years at an FMCG company",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "sales_executive_skills_01",
+      "category": "skills",
+      "question": "This role expects hands-on experience with Negotiation, Salesforce, Zoho, CRM. Which of these have you personally worked with?",
+      "mandatory": true,
+      "answer": "Negotiation, Salesforce",
+      "status": "answered",
+      "score": 0.875
+    },
+    {
+      "question_id": "sales_executive_skills_02",
+      "category": "skills",
+      "question": "Is there anything on that list you haven't used yet but would be confident picking up quickly?",
+      "mandatory": false,
+      "answer": "I think maybe I could pick up Zoho, probably quite quickly",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "sales_executive_location_01",
+      "category": "location",
+      "question": "This role is based in Kochi, Kerala. Are you currently located there, or would relocation be needed?",
+      "mandatory": true,
+      "answer": "No",
+      "status": "answered",
+      "score": 0.9999
+    },
+    {
+      "question_id": "sales_executive_salary_01",
+      "category": "salary",
+      "question": "What are your salary expectations for this role?",
+      "mandatory": true,
+      "answer": "it depends on the role, market rate",
+      "status": "vague",
+      "score": 0.6
+    },
+    {
+      "question_id": "sales_executive_notice_period_01",
+      "category": "notice_period",
+      "question": "What's your current notice period, or how soon would you be available to join?",
+      "mandatory": true,
+      "answer": "30 days",
+      "status": "answered",
+      "score": 0.9999
+    }
+  ],
+  "strengths": [],
+  "risks": [
+    "Years of experience don't agree: 6 (introduction_01) vs 8 (experience_01).",
+    "Years of experience don't agree: 8 (experience_01) vs 6 (experience_02).",
+    "Stated experience (8 years) differs from the resume (6.8 years).",
+    "Claimed on the call but not on the resume: Salesforce.",
+    "Required by the job but not confirmed on the call: Zoho, CRM.",
+    "Education answer was vague.",
+    "Salary answer was vague.",
+    "Frequent filler words (about 15% of words spoken)."
+  ],
+  "missing_data": [
+    "Expected salary: not captured (answer was too vague to use) - mandatory question."
+  ],
+  "contradictions": [
+    {
+      "question_a": "sales_executive_introduction_01",
+      "value_a": 6.0,
+      "question_b": "sales_executive_experience_01",
+      "value_b": 8.0,
+      "difference": 2.0
+    },
+    {
+      "question_a": "sales_executive_experience_01",
+      "value_a": 8.0,
+      "question_b": "sales_executive_experience_02",
+      "value_b": 6.0,
+      "difference": 2.0
+    }
+  ]
+}
