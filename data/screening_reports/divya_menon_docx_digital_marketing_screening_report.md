@@ -5,7 +5,7 @@ Job: digital_marketing
 
 | Screening score | ATS score | Communication | Questions answered |
 |---|---|---|---|
-| 76/100 | 39/100 | strong | 7 of 10 |
+| 78/100 | 39/100 | strong | 8 of 10 |
 
 The screening score reflects answer quality and resume consistency. Contradictions and hesitation are listed separately under Risks.
 
@@ -24,7 +24,7 @@ The screening score reflects answer quality and resume consistency. Contradictio
 1. **Introduction** (answered, score 1.00)
    Q: Could you briefly introduce yourself and walk me through your professional background?
    A: I work in digital marketing, mostly social media campaigns
-2. **Education** (vague, score 0.60)
+2. **Education** (answered, score 0.77)
    Q: What is your highest educational qualification, and which field was it in?
    A: B.Com
 3. **Education** (no answer, score 0.00)
@@ -61,7 +61,6 @@ The screening score reflects answer quality and resume consistency. Contradictio
 
 - Claimed on the call but not on the resume: Google Ads, SEO.
 - Required by the job but not confirmed on the call: Google Analytics 4, Mailchimp, Meta Ads.
-- Education answer was vague.
 
 ## Missing data
 

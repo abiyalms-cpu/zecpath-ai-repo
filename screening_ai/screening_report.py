@@ -65,6 +65,9 @@ _INTENT_REASON = {
     "partial_answer": "answer was cut off",
     "vague": "answer was too vague to use",
     "off_topic": "answer was off-topic",
+    "declined": "candidate chose not to answer",
+    "clarification_request": "candidate asked for the question to be repeated",
+    "answered": "answer given, but it was not a clear yes or no",
 }
 
 

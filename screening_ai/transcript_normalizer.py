@@ -19,7 +19,7 @@ logger = get_logger(__name__)
 
 # ---------- shared building blocks ----------
 
-FILLER_WORDS = {"um", "uh", "umm", "uhh", "like", "you know", "so", "actually", "basically"}
+FILLER_WORDS = {"um", "uh", "umm", "uhh", "hmm", "hmmm", "erm", "like", "you know", "so", "actually", "basically"}
 
 # Matches a filler word only as a standalone word (not a substring of a real
 # word, e.g. "like" must not strip the "like" inside "likely").
@@ -86,27 +86,86 @@ def normalize_free_text(raw_text):
     return strip_filler_words(raw_text)
 
 
-_TRAILING_UNIT_PATTERN = re.compile(r"\b(years?|yrs?|months?)\b\.?\s*$", re.IGNORECASE)
+_TRAILING_UNIT_PATTERN = re.compile(r"\b(years?|yrs?|months?|decades?)\b\.?\s*$", re.IGNORECASE)
+
+# Words people put around a number without changing it: "about seven years",
+# "I have around eight years of experience in total". Dropped before the
+# number is read. Deliberately NOT included: "few", "couple", "several" --
+# those are not numbers, so those answers must stay unparsed.
+_NUMBER_NOISE_PATTERN = re.compile(
+    r"\b(a little over|just over|more than|approximately|roughly|around|about|nearly|almost|over|"
+    r"i have|i've|i am|i'm|it's|it is|of experience|in total|in all|altogether|total|experience|"
+    r"working|worked|been|for|now|already)\b",
+    re.IGNORECASE,
+)
+_NO_EXPERIENCE_PATTERN = re.compile(
+    r"\b(fresher|no experience|zero experience|no work experience|first job|just started|just graduated)\b",
+    re.IGNORECASE,
+)
+_AND_A_HALF_PATTERN = re.compile(r"\s+and\s+a\s+half\b", re.IGNORECASE)
 
 
 def normalize_number_answer(raw_text):
     """number: strip filler words, then convert a spoken number word to a
     digit. A value outside the recognizable 0-99 range is left as text and
     flagged, never silently coerced to 0 -- same honest-null discipline as
-    scoring_engine's redistribution logic."""
+    scoring_engine's redistribution logic.
+
+    Day 30 additions, all found by testing real phrasings: approximate
+    wording ("about seven years"), "six and a half years", a count of months
+    ("eighteen months" is 1.5 years, not 18), decades, and "fresher" / "no
+    experience" meaning 0. Anything that is not clearly a number ("a few
+    years", "quite a lot") is still left unparsed."""
     cleaned = strip_filler_words(raw_text)
+
     # "twenty five years" answers "how many years" with the unit spoken back
     # -- the unit itself isn't part of the number, so it's dropped before
     # matching, not treated as an unparseable phrase.
-    without_unit = _TRAILING_UNIT_PATTERN.sub("", cleaned).strip()
-    digit = spoken_number_to_digit(without_unit)
-    if digit is not None:
-        return {"value": digit, "unparsed": False}
-    return {"value": cleaned, "unparsed": True}
+    trimmed = _NUMBER_NOISE_PATTERN.sub(" ", cleaned)
+    trimmed = _WHITESPACE_PATTERN.sub(" ", trimmed).strip(" .,")
+
+    half = 0.5 if _AND_A_HALF_PATTERN.search(trimmed) else 0.0
+    trimmed = _AND_A_HALF_PATTERN.sub("", trimmed)
+
+    unit_match = _TRAILING_UNIT_PATTERN.search(trimmed)
+    unit = unit_match.group(1).lower() if unit_match else "years"
+    without_unit = _TRAILING_UNIT_PATTERN.sub("", trimmed).strip(" .,")
+
+    decimal_match = re.fullmatch(r"\d+\.\d+", without_unit)
+    digit = float(without_unit) if decimal_match else spoken_number_to_digit(without_unit)
+    if digit is None:
+        # No number given. "fresher" / "my first job" mean none, but only
+        # when no number was said at all: "this is my first job, two years
+        # in" has a number we could not read, so it stays unparsed rather
+        # than being recorded as 0.
+        said_a_number = bool(re.search(r"\d", cleaned)) or any(
+            word in _ONES or word in _TENS for word in re.findall(r"[a-z]+", cleaned.lower())
+        )
+        if _NO_EXPERIENCE_PATTERN.search(cleaned) and not said_a_number:
+            return {"value": 0, "unparsed": False}
+        return {"value": cleaned, "unparsed": True}
+
+    value = digit + half
+    if unit.startswith("month"):
+        value = round(value / 12, 2)
+    elif unit.startswith("decade"):
+        value = value * 10
+    if float(value).is_integer():
+        value = int(value)
+    return {"value": value, "unparsed": False}
 
 
-_YES_VARIANTS = {"yes", "yeah", "yep", "yup", "sure", "of course", "definitely"}
-_NO_VARIANTS = {"no", "nope", "not really", "nah"}
+_YES_VARIANTS = {
+    "yes", "yeah", "yep", "yup", "sure", "of course", "definitely",
+    # Hindi/Hinglish "yes", common on Indian calls (Day 30).
+    "haan", "han ji", "ji haan", "ji han",
+}
+_NO_VARIANTS = {"no", "nope", "not really", "nah", "nahi", "nahin"}
+
+# A leading yes/no followed by one of these is a conditional answer ("not
+# really, but maybe if the package is good"), not a clean yes or no. Left as
+# None so it is flagged for a follow-up instead of being recorded as a "No".
+_CONDITIONAL_PATTERN = re.compile(r"\b(but|maybe|depends|perhaps|unless|if)\b", re.IGNORECASE)
 
 
 def normalize_yes_no_answer(raw_text):
@@ -119,13 +178,17 @@ def normalize_yes_no_answer(raw_text):
     cleaned = strip_filler_words(raw_text).lower().strip(" .!")
     if not cleaned:
         return None
+    if _CONDITIONAL_PATTERN.search(cleaned):
+        return None
 
     # Multi-word variants first ("not really" must win over a bare "not").
+    # The variant has to end at a word boundary: a plain startswith() read
+    # "not sure" as "no" and "november" as "no".
     for variant in sorted(_NO_VARIANTS, key=len, reverse=True):
-        if cleaned.startswith(variant):
+        if re.match(re.escape(variant) + r"\b", cleaned):
             return False
     for variant in sorted(_YES_VARIANTS, key=len, reverse=True):
-        if cleaned.startswith(variant):
+        if re.match(re.escape(variant) + r"\b", cleaned):
             return True
     return None
 
@@ -133,6 +196,10 @@ def normalize_yes_no_answer(raw_text):
 _CURRENCY_WORDS_PATTERN = re.compile(r"\b(rupees?|rs\.?|inr|per\s+annum|per\s+month|p\.?a\.?)\b", re.IGNORECASE)
 _LAKH_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*lakhs?", re.IGNORECASE)
 _CRORE_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*crores?", re.IGNORECASE)
+# "15 LPA" is lakhs per annum, and "20k" is twenty thousand (Day 30: both used
+# to be stored as 15 and 20, with the unit lost).
+_LPA_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*(?:lpa|l\.p\.a\.?)(?![a-z])", re.IGNORECASE)
+_THOUSAND_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*k\b", re.IGNORECASE)
 _PLAIN_NUMBER_PATTERN = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
@@ -143,6 +210,16 @@ def normalize_currency_answer(raw_text, default_currency="INR"):
     "negotiable") are kept as text, not forced into a number."""
     cleaned = strip_filler_words(raw_text)
     cleaned = _CURRENCY_WORDS_PATTERN.sub("", cleaned).strip()
+
+    lpa_match = _LPA_PATTERN.search(cleaned)
+    if lpa_match:
+        amount = int(float(lpa_match.group(1)) * 100_000)
+        return {"amount": amount, "currency": default_currency, "unparsed": False}
+
+    thousand_match = _THOUSAND_PATTERN.search(cleaned)
+    if thousand_match:
+        amount = int(float(thousand_match.group(1)) * 1_000)
+        return {"amount": amount, "currency": default_currency, "unparsed": False}
 
     lakh_match = _LAKH_PATTERN.search(cleaned)
     if lakh_match:
@@ -159,6 +236,16 @@ def normalize_currency_answer(raw_text, default_currency="INR"):
         amount = int(float(plain_match.group(0).replace(",", "")))
         return {"amount": amount, "currency": default_currency, "unparsed": False}
 
+    # "fifteen lakhs" said in words: the number just before "lakh".
+    spoken_lakh = re.search(r"([a-z\-]+(?:\s+[a-z\-]+)?)\s+lakhs?\b", cleaned.lower())
+    if spoken_lakh:
+        words = spoken_lakh.group(1).split()
+        for span in (2, 1):
+            if len(words) >= span:
+                value = spoken_number_to_digit(" ".join(words[-span:]))
+                if value is not None:
+                    return {"amount": value * 100_000, "currency": default_currency, "unparsed": False}
+
     return {"value": cleaned, "unparsed": True}
 
 
@@ -168,7 +255,7 @@ _MONTH_PATTERN = re.compile(r"(\d+)\s*month")
 _IMMEDIATE_PHRASES = {"immediately", "right away", "i can join right away", "today", "tomorrow"}
 
 _WORD_NUMBER_BEFORE_UNIT = {
-    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+    "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
 }
 
 
@@ -213,6 +300,11 @@ def normalize_duration_answer(raw_text):
     spoken_days = _spoken_days_before_unit(cleaned)
     if spoken_days is not None:
         return {"days": spoken_days, "unparsed": False}
+
+    if re.search(r"\bnext week\b", cleaned):
+        return {"days": 7, "unparsed": False}
+    if re.search(r"\bnext month\b", cleaned):
+        return {"days": 30, "unparsed": False}
 
     week_match = _WEEK_PATTERN.search(cleaned)
     weeks = int(week_match.group(1)) if week_match else _word_number_before("week", cleaned)

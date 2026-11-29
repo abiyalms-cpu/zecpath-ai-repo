@@ -4,16 +4,15 @@
   "job_id": "digital_marketing",
   "job_title": "Digital Marketing Specialist",
   "scores": {
-    "screening_score": 0.7594,
+    "screening_score": 0.7753,
     "ats_score": 0.3873,
     "communication_strength": "strong"
   },
   "answer_summary": {
     "total_questions": 10,
-    "answered": 7,
+    "answered": 8,
     "by_status": {
-      "answered": 7,
-      "vague": 1,
+      "answered": 8,
       "no_answer": 2
     }
   },
@@ -70,8 +69,8 @@
       "question": "What is your highest educational qualification, and which field was it in?",
       "mandatory": true,
       "answer": "B.Com",
-      "status": "vague",
-      "score": 0.6
+      "status": "answered",
+      "score": 0.7666
     },
     {
       "question_id": "digital_marketing_education_02",
@@ -152,8 +151,7 @@
   ],
   "risks": [
     "Claimed on the call but not on the resume: Google Ads, SEO.",
-    "Required by the job but not confirmed on the call: Google Analytics 4, Mailchimp, Meta Ads.",
-    "Education answer was vague."
+    "Required by the job but not confirmed on the call: Google Analytics 4, Mailchimp, Meta Ads."
   ],
   "missing_data": [
     "Availability (notice period): not captured (no answer given) - mandatory question.",

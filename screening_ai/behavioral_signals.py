@@ -158,7 +158,7 @@ def uncertainty_score(answer):
 
     if answer["intent"] == "vague":
         base = 0.7
-    elif answer["intent"] in ("no_answer", "partial_answer"):
+    elif answer["intent"] in ("no_answer", "partial_answer", "declined", "clarification_request"):
         base = None  # nothing substantive enough to call "uncertain" vs "certain"
     else:
         base = 0.0

@@ -80,8 +80,8 @@ def clarity_score(answer):
     whether it was unambiguous. A structured type the normalizer could
     actually parse is clear by definition; free text is judged by how much
     real content it carries."""
-    if answer["intent"] == "no_answer":
-        return None  # nothing was said -- there's no clarity to measure
+    if answer["intent"] in ("no_answer", "declined", "clarification_request"):
+        return None  # nothing usable was said -- there's no clarity to measure
 
     expected_type = answer["expected_answer_type"]
     if expected_type in ("yes_no", "number", "currency", "duration"):
@@ -109,8 +109,8 @@ def relevance_score(answer):
     This is Day 25's off_topic flag, turned into a score instead of a
     label -- not recomputed from scratch, since Day 25 already did the real
     work of deciding that."""
-    if answer["intent"] == "no_answer":
-        return None  # nothing was said -- relevance isn't the right word for that, Completeness covers it
+    if answer["intent"] in ("no_answer", "declined", "clarification_request"):
+        return None  # nothing usable was said -- relevance isn't the right word for that, Completeness covers it
     return 0.0 if answer["intent"] == "off_topic" else 1.0
 
 
@@ -124,6 +124,10 @@ def completeness_score(answer):
         "partial_answer": 0.4,
         "vague": 0.5,
         "off_topic": 0.3,
+        # Day 30: choosing not to answer is not the same as silence, so it
+        # is not scored as zero; asking for a repeat is no answer yet.
+        "declined": 0.5,
+        "clarification_request": 0.0,
         "answered": 1.0,
     }[answer["intent"]]
 
