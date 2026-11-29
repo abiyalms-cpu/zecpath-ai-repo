@@ -1,0 +1,387 @@
+{
+ "description": "Day 30 held-out answers: written and labelled BEFORE the system was run on them, and not used to tune the fixes. Labels drafted by the developer; not yet reviewed by a second person.",
+ "review_status": "developer-labelled, not independently reviewed",
+ "canonical_skills": [
+  "Excel",
+  "Power BI",
+  "SAP FICO"
+ ],
+ "answers": [
+  {
+   "id": "H01",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "nearly ten years",
+   "human_label": "usable",
+   "expected_value": 10
+  },
+  {
+   "id": "H02",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "I've been working for twelve years now",
+   "human_label": "usable",
+   "expected_value": 12
+  },
+  {
+   "id": "H03",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "three and a half years",
+   "human_label": "usable",
+   "expected_value": 3.5
+  },
+  {
+   "id": "H04",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "two years",
+   "human_label": "usable",
+   "expected_value": 2
+  },
+  {
+   "id": "H05",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "just started, this is my first job",
+   "human_label": "usable",
+   "expected_value": 0
+  },
+  {
+   "id": "H06",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "around 36 months",
+   "human_label": "usable",
+   "expected_value": 3
+  },
+  {
+   "id": "H07",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "I'm not sure, maybe a few years",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H08",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "could you say that again please",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H09",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "my favourite food is biryani",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "H10",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "12 lakhs per annum",
+   "human_label": "usable",
+   "expected_value": 1200000
+  },
+  {
+   "id": "H11",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "I expect around eighteen lakhs",
+   "human_label": "usable",
+   "expected_value": 1800000
+  },
+  {
+   "id": "H12",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "50k a month",
+   "human_label": "usable",
+   "expected_value": 50000
+  },
+  {
+   "id": "H13",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "I'd rather not share it at this stage",
+   "human_label": "declined"
+  },
+  {
+   "id": "H14",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "whatever is standard in the industry",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H15",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "my ctc is 9.5 LPA",
+   "human_label": "usable",
+   "expected_value": 950000
+  },
+  {
+   "id": "H16",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "can you tell me what range you have in mind?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H17",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "the weather is really nice today",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "H18",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "fifteen days",
+   "human_label": "usable",
+   "expected_value": 15
+  },
+  {
+   "id": "H19",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "I can join next week",
+   "human_label": "usable",
+   "expected_value": 7
+  },
+  {
+   "id": "H20",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "three weeks",
+   "human_label": "usable",
+   "expected_value": 21
+  },
+  {
+   "id": "H21",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "45 days",
+   "human_label": "usable",
+   "expected_value": 45
+  },
+  {
+   "id": "H22",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "two months",
+   "human_label": "usable",
+   "expected_value": 60
+  },
+  {
+   "id": "H23",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "depends on when I get relieved",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H24",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "I will let you know later",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H25",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "sorry, I didn't catch that",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H26",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "yes, I can relocate",
+   "human_label": "usable",
+   "expected_value": true
+  },
+  {
+   "id": "H27",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "yes ji",
+   "human_label": "usable",
+   "expected_value": true
+  },
+  {
+   "id": "H28",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "no, I can't relocate",
+   "human_label": "usable",
+   "expected_value": false
+  },
+  {
+   "id": "H29",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "nahi, not possible",
+   "human_label": "usable",
+   "expected_value": false
+  },
+  {
+   "id": "H30",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "yes but only if it is remote",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H31",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "I'm in Bangalore right now",
+   "human_label": "usable",
+   "note": "says where they are; whether it is the job city is not compared"
+  },
+  {
+   "id": "H32",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "Excel and a little bit of Power BI",
+   "human_label": "usable",
+   "expected_value": [
+    "Excel",
+    "Power BI"
+   ]
+  },
+  {
+   "id": "H33",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "power bi only",
+   "human_label": "usable",
+   "expected_value": [
+    "Power BI"
+   ]
+  },
+  {
+   "id": "H34",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "SAP FICO, Excel",
+   "human_label": "usable",
+   "expected_value": [
+    "Excel",
+    "SAP FICO"
+   ]
+  },
+  {
+   "id": "H35",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "I haven't worked with any of those",
+   "human_label": "usable",
+   "expected_value": []
+  },
+  {
+   "id": "H36",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "Python, SQL and Tally",
+   "human_label": "usable",
+   "expected_value": []
+  },
+  {
+   "id": "H37",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "I am good at many things",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H38",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "what tools are you asking about?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H39",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "I completed my B.Sc in Mathematics",
+   "human_label": "usable"
+  },
+  {
+   "id": "H40",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "MCA from Anna University",
+   "human_label": "usable"
+  },
+  {
+   "id": "H41",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "graduate",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H42",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "it's a long story",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H43",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "pardon me",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H44",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "post graduation in finance",
+   "human_label": "usable"
+  },
+  {
+   "id": "H45",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "I'm Rahul, currently working as an accountant for a manufacturing company",
+   "human_label": "usable"
+  },
+  {
+   "id": "H46",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "good morning",
+   "human_label": "unclear"
+  },
+  {
+   "id": "H47",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "do you also hire freshers?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "H48",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "",
+   "human_label": "silence"
+  },
+  {
+   "id": "H49",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "hmm... uh...",
+   "human_label": "silence"
+  }
+ ]
+}

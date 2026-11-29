@@ -1,0 +1,564 @@
+{
+ "description": "Day 30 labelled answers. human_label: usable / unclear / declined / asked_to_clarify / off_topic / silence. Drafted by the developer, to be reviewed and corrected by a human reviewer.",
+ "review_status": "reviewed by the project owner on 2026-11-25, no changes requested",
+ "canonical_skills": [
+  "Excel",
+  "Power BI",
+  "SAP FICO"
+ ],
+ "answers": [
+  {
+   "id": "A01",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "seven years",
+   "human_label": "usable",
+   "expected_value": 7
+  },
+  {
+   "id": "A02",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "about seven years",
+   "human_label": "usable",
+   "expected_value": 7
+  },
+  {
+   "id": "A03",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "7 yrs",
+   "human_label": "usable",
+   "expected_value": 7
+  },
+  {
+   "id": "A04",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "I have around eight years of experience in total",
+   "human_label": "usable",
+   "expected_value": 8
+  },
+  {
+   "id": "A05",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "a little over five years",
+   "human_label": "usable",
+   "expected_value": 5
+  },
+  {
+   "id": "A06",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "six and a half years",
+   "human_label": "usable",
+   "expected_value": 6.5
+  },
+  {
+   "id": "A07",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "eighteen months",
+   "human_label": "usable",
+   "expected_value": 1.5
+  },
+  {
+   "id": "A08",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "fresher, no experience",
+   "human_label": "usable",
+   "expected_value": 0
+  },
+  {
+   "id": "A09",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "two decades",
+   "human_label": "usable",
+   "expected_value": 20
+  },
+  {
+   "id": "A10",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "a few years",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A11",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "quite a lot",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A12",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "sorry, what do you mean by total experience?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "A13",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "I really enjoy playing cricket on weekends",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "A14",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "15 LPA",
+   "human_label": "usable",
+   "expected_value": 1500000,
+   "note": "per year"
+  },
+  {
+   "id": "A15",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "fifteen lakhs",
+   "human_label": "usable",
+   "expected_value": 1500000,
+   "note": "per year"
+  },
+  {
+   "id": "A16",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "around 8 lakhs per annum",
+   "human_label": "usable",
+   "expected_value": 800000,
+   "note": "per year"
+  },
+  {
+   "id": "A17",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "20k per month",
+   "human_label": "usable",
+   "expected_value": 20000,
+   "note": "stated per month"
+  },
+  {
+   "id": "A18",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "1.5 lakh per month",
+   "human_label": "usable",
+   "expected_value": 150000,
+   "note": "stated per month"
+  },
+  {
+   "id": "A19",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "between 12 and 15 lakhs",
+   "human_label": "usable",
+   "note": "a range, value not checked"
+  },
+  {
+   "id": "A20",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "I would prefer not to say right now",
+   "human_label": "declined"
+  },
+  {
+   "id": "A21",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "I would like to discuss that after the interview",
+   "human_label": "declined"
+  },
+  {
+   "id": "A22",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "as per company norms",
+   "human_label": "unclear",
+   "note": "deflects, still needs a rough figure"
+  },
+  {
+   "id": "A23",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "negotiable",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A24",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "what is the salary range for this role?",
+   "human_label": "asked_to_clarify",
+   "note": "candidate asks back"
+  },
+  {
+   "id": "A25",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "immediately",
+   "human_label": "usable",
+   "expected_value": 0
+  },
+  {
+   "id": "A26",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "I can join in two weeks",
+   "human_label": "usable",
+   "expected_value": 14
+  },
+  {
+   "id": "A27",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "one month",
+   "human_label": "usable",
+   "expected_value": 30
+  },
+  {
+   "id": "A28",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "a month",
+   "human_label": "usable",
+   "expected_value": 30
+  },
+  {
+   "id": "A29",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "thirty days",
+   "human_label": "usable",
+   "expected_value": 30
+  },
+  {
+   "id": "A30",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "60 days",
+   "human_label": "usable",
+   "expected_value": 60
+  },
+  {
+   "id": "A31",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "three months notice",
+   "human_label": "usable",
+   "expected_value": 90
+  },
+  {
+   "id": "A32",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "a week",
+   "human_label": "usable",
+   "expected_value": 7
+  },
+  {
+   "id": "A33",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "it's 90 days but negotiable",
+   "human_label": "usable",
+   "expected_value": 90
+  },
+  {
+   "id": "A34",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "I am serving notice, my last day is next month",
+   "human_label": "usable",
+   "note": "roughly a month, value not checked"
+  },
+  {
+   "id": "A35",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "not sure, depends on the project handover",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A36",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "yes",
+   "human_label": "usable",
+   "expected_value": true
+  },
+  {
+   "id": "A37",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "yeah sure that works",
+   "human_label": "usable",
+   "expected_value": true
+  },
+  {
+   "id": "A38",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "I'm already in Mumbai",
+   "human_label": "usable",
+   "note": "says where they are; whether it is the job city is not compared"
+  },
+  {
+   "id": "A39",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "haan ji",
+   "human_label": "usable",
+   "expected_value": true,
+   "note": "Hindi for yes"
+  },
+  {
+   "id": "A40",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "no",
+   "human_label": "usable",
+   "expected_value": false
+  },
+  {
+   "id": "A41",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "nope",
+   "human_label": "usable",
+   "expected_value": false
+  },
+  {
+   "id": "A42",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "not really, but maybe if the package is good",
+   "human_label": "unclear",
+   "note": "conditional, needs a follow-up"
+  },
+  {
+   "id": "A43",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "I would have to think about it",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A44",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "can you repeat the question?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "A45",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "Excel, Power BI",
+   "human_label": "usable",
+   "expected_value": [
+    "Excel",
+    "Power BI"
+   ]
+  },
+  {
+   "id": "A46",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "MS Excel and PowerBI",
+   "human_label": "usable",
+   "expected_value": [
+    "Excel",
+    "Power BI"
+   ]
+  },
+  {
+   "id": "A47",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "I know excel pretty well and some power bi dashboards",
+   "human_label": "usable",
+   "expected_value": [
+    "Excel",
+    "Power BI"
+   ]
+  },
+  {
+   "id": "A48",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "none of these",
+   "human_label": "usable",
+   "expected_value": [],
+   "note": "genuine zero match"
+  },
+  {
+   "id": "A49",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "Tableau and Python",
+   "human_label": "usable",
+   "expected_value": [],
+   "note": "genuine, none of the required skills"
+  },
+  {
+   "id": "A50",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "SAP",
+   "human_label": "unclear",
+   "note": "which module? SAP FICO is specific"
+  },
+  {
+   "id": "A51",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "I have worked on a lot of things",
+   "human_label": "unclear"
+  },
+  {
+   "id": "A52",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "sorry, which skills do you mean?",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "A53",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "B.Com from Delhi University",
+   "human_label": "usable"
+  },
+  {
+   "id": "A54",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "MBA",
+   "human_label": "usable",
+   "note": "short but complete"
+  },
+  {
+   "id": "A55",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "B.Tech",
+   "human_label": "usable",
+   "note": "short but complete"
+  },
+  {
+   "id": "A56",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "I don't have a degree",
+   "human_label": "usable"
+  },
+  {
+   "id": "A57",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "12th pass, then a diploma in mechanical",
+   "human_label": "usable"
+  },
+  {
+   "id": "A58",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "yes",
+   "human_label": "unclear",
+   "note": "does not say which degree"
+  },
+  {
+   "id": "A59",
+   "category": "education",
+   "expected_answer_type": "free_text",
+   "text": "what do you mean",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "A60",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "Hello, I'm Priya, I work in sales",
+   "human_label": "usable"
+  },
+  {
+   "id": "A61",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "I'm a finance professional with several years of experience in budgeting, forecasting and reporting",
+   "human_label": "usable"
+  },
+  {
+   "id": "A62",
+   "category": "introduction",
+   "expected_answer_type": "free_text",
+   "text": "Hi I'm Karthik",
+   "human_label": "unclear",
+   "note": "name only"
+  },
+  {
+   "id": "A63",
+   "category": "experience",
+   "expected_answer_type": "free_text",
+   "text": "I worked as a financial analyst for six years at a consulting firm",
+   "human_label": "usable"
+  },
+  {
+   "id": "A64",
+   "category": "experience",
+   "expected_answer_type": "free_text",
+   "text": "sorry can you repeat that",
+   "human_label": "asked_to_clarify"
+  },
+  {
+   "id": "A65",
+   "category": "experience",
+   "expected_answer_type": "number",
+   "text": "",
+   "human_label": "silence",
+   "note": "silence"
+  },
+  {
+   "id": "A66",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "uh... um...",
+   "human_label": "silence",
+   "note": "fillers only"
+  },
+  {
+   "id": "A67",
+   "category": "salary",
+   "expected_answer_type": "currency",
+   "text": "I really love hiking and photography on weekends",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "A68",
+   "category": "notice_period",
+   "expected_answer_type": "duration",
+   "text": "I am a very hardworking and sincere person",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "A69",
+   "category": "location",
+   "expected_answer_type": "yes_no",
+   "text": "my brother also works in the same company",
+   "human_label": "off_topic"
+  },
+  {
+   "id": "A70",
+   "category": "skills",
+   "expected_answer_type": "list",
+   "text": "I enjoy working in a team and I am a quick learner",
+   "human_label": "off_topic"
+  }
+ ]
+}
