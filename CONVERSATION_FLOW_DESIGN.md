@@ -2,14 +2,20 @@
 
 This note defines how the AI behaves during a screening call: what it does
 after each answer, what it does when an answer goes wrong, and when it gives
-up politely. It is a **design**, not running code. Nothing here makes or
+up politely. It started as a **design** (Day 29). Nothing here makes or
 answers a real call yet (`screening_ai/call_handler.py` is still the Day 1
-stub), and no part of it is wired into the pipeline.
+stub), and the call flow is not wired into the report pipeline.
 
 **Updated after Day 30 testing.** Two of the ideas below (confusion and
 declining to answer) are now recognised by the Day 25 intent detector and
 were tested on 119 labelled answers. The sections affected say so. See
 `SCREENING_SYSTEM_TEST_REPORT.md`.
+
+**Updated after Day 31.** The decision rules in Sections 3, 4, 6 and 7
+(what the AI does after each answer, the attempt limits, when the call ends,
+the retry rule) now exist as tested code in `screening_ai/call_flow.py`, with
+bad-line and language handling in `screening_ai/edge_cases.py`. The code only
+decides; it does not place or run a call. See `EDGE_CASE_HANDLING.md`.
 
 It is built on what already exists:
 
@@ -275,9 +281,11 @@ optional. These numbers have not been tested on real calls.
 
 ## 8. Honest gaps
 
-- **The state machine itself is still a design.** The call-level code (states,
-  attempt counts, retry) has not been written. Only the answer-level
-  detection above exists, in `screening_ai/answer_understanding.py`.
+- **The state machine is only half built.** Since Day 31 the decision for
+  each answer (recover, follow up, give up, end the call, retry later) is
+  code, in `screening_ai/call_flow.py`. The loop that actually runs a call
+  through the states does not exist, because there is no telephony yet.
+  Answer-level detection is in `screening_ai/answer_understanding.py`.
 - **No real call or audio.** There is still no telephony and no speech-to-text.
   Everything above works on text transcripts.
 - **Confusion is built, repeat detection is not.** Confusion and declining
@@ -293,6 +301,7 @@ optional. These numbers have not been tested on real calls.
   and the 3-in-a-row rule have not been tested with real candidates.
 - **English only.** Fallback and closing lines exist in English. Other
   languages (Phase 4) are not written.
-- **Scheduling is not built.** "Retry in 60 minutes" is a rule recorded here.
-  The engine that actually places the next call is a later phase.
+- **Scheduling is only a rule.** "Retry in 60 minutes" works out the next call
+  time in `plan_call_retry()` (Day 31). The engine that actually places the
+  next call is a later phase.
 - **Rudeness and abuse are not handled** beyond "candidate asks to stop".
