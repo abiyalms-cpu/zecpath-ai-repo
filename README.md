@@ -9,7 +9,7 @@ calls, run interviews, and score candidates.
 |---|---|
 | `parsers/` | Turns a raw resume into structured data |
 | `ats_engine/` | Scores a parsed resume against job requirements |
-| `screening_ai/` | Triggers and tracks the AI screening call |
+| `screening_ai/` | The AI screening call logic: questions, reading answers, scoring, edge cases, call flow, report (text only, no telephony yet) |
 | `interview_ai/` | Runs the AI video interview session |
 | `scoring/` | Combines all scores into one final recommendation |
 | `utils/` | Shared logging and config code |
@@ -214,3 +214,24 @@ Run it:
 python -c "from ranking_engine.recruiter_output import export_all_jds; export_all_jds('data/candidate_scores', 'data/skills', 'data/parsed_jds', 'data/rankings')"
 python run_tests.py
 ```
+## AI screening system (Days 21 to 32)
+
+The screening code works on the text of a call. It asks the PRD's questions,
+reads and scores the answers, handles bad lines and silence, decides what the
+AI does next, plans retries, and writes a recruiter report. It does **not**
+place calls or hear audio yet, and it has only been tested on hand-written
+answers. Not ready for real candidates.
+
+```bash
+python -m pytest -q               # 568 tests
+python screening_demo.py          # three simulated calls, end to end
+python -m screening_ai.evaluation # check answer understanding against human labels
+```
+
+| Read this | For |
+|---|---|
+| `SCREENING_SYSTEM.md` | How it works, the module map, how to run it, what is missing |
+| `API_DESIGN.md` | The proposed API (design only) |
+| `HANDOVER.md` | What is finished and what to do next |
+| `SCREENING_AI_EVALUATION_REPORT.md` | Test results and production-readiness |
+| `SCREENING_DEMO_OUTPUT.md` | Real output of the demo |

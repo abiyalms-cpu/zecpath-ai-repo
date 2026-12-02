@@ -1,4 +1,4 @@
-# Edge Cases and Failure Handling (Day 31)
+# Edge Cases and Failure Handling (Day 31, updated Day 32)
 
 Days 24-30 assume the transcript is a clean piece of English text. A real
 call is not like that. This note lists what can go wrong, how the system
@@ -153,9 +153,10 @@ plain-words reason, and the AI says "No problem, we can come back to that."
   retries such questions, so the final answer usually comes from a better
   attempt. When it does not, the report cannot yet say "bad line" instead.
   Fixing that means a new intent and changes to scoring and the report.
-- **The report path is not wired to `safe_build_answer` yet.**
-  `generate_report_from_answers` still calls the Day 24 function directly.
-  The new layer is for the live-call path.
+- **The report path now uses the same check (Day 32).**
+  `generate_report_from_answers` calls `safe_process_transcript`, so the report
+  reads an answer the same way the live call does. It still cannot say
+  "bad line" in place of "no answer given" (see the point above).
 - **Hindi is partly covered.** Only "number + unit" phrases are converted
   ("paanch saal"). Other Hindi words are noticed, not translated. Devanagari
   numerals are not read. Malayalam and Tamil are detected, not understood.
