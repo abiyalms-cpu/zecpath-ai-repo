@@ -28,7 +28,7 @@ import json
 import re
 from pathlib import Path
 
-from screening_ai.transcript_processor import process_transcript
+from screening_ai.edge_cases import safe_process_transcript
 from screening_ai.answer_understanding import understand_candidate_answers
 from screening_ai.screening_scoring import (
     _EXPERIENCE_CLOSE_YEARS,
@@ -530,7 +530,7 @@ def generate_report_from_answers(candidate_id, job_id, answers_by_question):
     categories_by_question = {}
     importance_by_question = {}
     for question in questions:
-        record = process_transcript(
+        record, _ = safe_process_transcript(
             transcript_id=f"{candidate_id}_{question['id']}",
             candidate_id=candidate_id,
             job_id=job_id,

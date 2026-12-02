@@ -293,6 +293,58 @@ def _problem_answer(question_id, category, expected_answer_type, raw_text, probl
     }
 
 
+def safe_process_transcript(
+    *, transcript_id, candidate_id, job_id, question_id, raw_text, expected_answer_type,
+    confidence_level=None, language=None, canonical_skills=None, partial=False,
+    interrupted=False, timestamp=None, call_language="en",
+):
+    """The readable-answer layer at the Day 24 level: same inputs as
+    process_transcript, but returns (record, check).
+
+    The record is an ordinary Day 24 transcript record. The parser is given
+    the cleaned text (noise markers removed, Hindi number-with-unit phrases
+    converted, and in a mixed-language answer the Hindi filler words and
+    native-script words left out); raw_text on the record is always the
+    original. An answer that cannot be read (a bad line, low confidence, an
+    unsupported script, text that is not text) becomes a silence record, and
+    record["edge_case"] says why; otherwise record["edge_case"] is None.
+
+    This is the one place that decides how an answer is cleaned, so the live
+    call (safe_build_answer) and the after-call report read it identically.
+    """
+    check = check_answer(raw_text, confidence_level=confidence_level, call_language=call_language)
+
+    if check["status"] in PROBLEM_REASONS:
+        logger.info("Answer %s could not be read: %s", question_id, check["status"])
+        text_for_parser_value = None  # nothing readable: treated as silence
+    elif check["status"] == "silence":
+        text_for_parser_value = None
+    else:
+        cleaned, _ = strip_noise_markers(raw_text)
+        text_for_parser_value = text_for_parser(cleaned, detect_language(cleaned))
+
+    arguments = dict(
+        transcript_id=transcript_id, candidate_id=candidate_id, job_id=job_id,
+        question_id=question_id, expected_answer_type=expected_answer_type,
+        confidence_level=confidence_level, language=language or check["language"],
+        canonical_skills=canonical_skills, partial=partial, interrupted=interrupted,
+        timestamp=timestamp,
+    )
+    try:
+        record = process_transcript(raw_text=text_for_parser_value, **arguments)
+    except Exception as exc:  # one bad answer must not stop the rest
+        logger.exception("Could not process answer %s", question_id)
+        check = {
+            "status": PROCESSING_ERROR, "detail": f"{type(exc).__name__}: {exc}",
+            "noise_markers": 0, "language": call_language, "language_mixed": False,
+        }
+        record = process_transcript(raw_text=None, **arguments)
+
+    record["raw_text"] = raw_text if isinstance(raw_text, str) else None
+    record["edge_case"] = check["status"] if check["status"] in PROBLEM_REASONS else None
+    return record, check
+
+
 def safe_build_answer(
     *, transcript_id, candidate_id, job_id, question_id, raw_text, expected_answer_type, category,
     confidence_level=None, canonical_skills=None, partial=False, interrupted=False,
@@ -300,38 +352,23 @@ def safe_build_answer(
 ):
     """Raw answer text in, (semantic answer, check) out -- and never raises.
 
-    Readable answers go through the real Day 24 process_transcript and Day 25
-    build_semantic_answer, with small changes to what the parser sees (not to
-    what is stored): noise markers are removed, Hindi number-with-unit phrases
-    are converted, and in a mixed-language answer the Hindi filler words and
-    native-script words are left out. raw_text on the record is always the
-    original.
-    Unreadable answers, and any exception, come back as an ordinary answer
-    object with intent "no_answer" and an edge_case code.
+    Readable answers go through safe_process_transcript and the Day 25
+    build_semantic_answer. Unreadable answers, and any exception, come back as
+    an ordinary answer object with intent "no_answer" and an edge_case code.
     """
     try:
-        check = check_answer(raw_text, confidence_level=confidence_level, call_language=call_language)
+        record, check = safe_process_transcript(
+            transcript_id=transcript_id, candidate_id=candidate_id, job_id=job_id,
+            question_id=question_id, raw_text=raw_text, expected_answer_type=expected_answer_type,
+            confidence_level=confidence_level, language=language, canonical_skills=canonical_skills,
+            partial=partial, interrupted=interrupted, call_language=call_language,
+        )
         if check["status"] in PROBLEM_REASONS:
-            logger.info("Answer %s could not be read: %s", question_id, check["status"])
             answer = _problem_answer(
                 question_id, category, expected_answer_type, raw_text, check["status"], check["detail"]
             )
             return answer, check
 
-        if check["status"] == "silence":
-            text_for_parser_value = None
-        else:
-            cleaned, _ = strip_noise_markers(raw_text)
-            text_for_parser_value = text_for_parser(cleaned, detect_language(cleaned))
-
-        record = process_transcript(
-            transcript_id=transcript_id, candidate_id=candidate_id, job_id=job_id,
-            question_id=question_id, raw_text=text_for_parser_value,
-            expected_answer_type=expected_answer_type, confidence_level=confidence_level,
-            language=language or check["language"], canonical_skills=canonical_skills,
-            partial=partial, interrupted=interrupted,
-        )
-        record["raw_text"] = raw_text  # the original, exactly as received
         answer = build_semantic_answer(record, category, canonical_skills=canonical_skills)
         answer["edge_case"] = None
         answer["language_mixed"] = check["language_mixed"]
