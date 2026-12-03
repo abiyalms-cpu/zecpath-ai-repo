@@ -4,3 +4,6 @@ __pycache__/
 .env
 logs/*.log
 .pytest_cache/
+demo_run/
+profile_run/
+profile_output.txt
